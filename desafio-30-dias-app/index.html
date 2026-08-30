@@ -1,258 +1,72 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#07111f" />
-  <title>Desafio 30 Dias</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Nosso Canto — Reforma & finanças</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hero compact-hero">
-      <div>
-        <p class="eyebrow">Desafio pessoal</p>
-        <h1>30 Dias</h1>
-        <p class="subtitle">Diário saudável de rotina, comida, treino, água e evidências.</p>
-      </div>
-      <button id="installBtn" class="ghost hidden">Instalar</button>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Nosso Canto — início"><span class="brand-mark">N</span><span>nosso canto<small>Reforma & finanças</small></span></a>
+      <nav aria-label="Navegação principal">
+        <button class="nav-item active" data-view="inicio">Visão geral</button>
+        <button class="nav-item" data-view="reforma">Reforma</button>
+        <button class="nav-item" data-view="financas">Finanças</button>
+      </nav>
+      <div class="sync"><span></span> Salvo neste dispositivo</div>
     </header>
 
-    <nav class="tabs" aria-label="Navegação do app">
-      <button class="tab active" data-tab="today">Hoje</button>
-      <button class="tab" data-tab="history">Histórico</button>
-      <button class="tab" data-tab="ranking">Ranking</button>
-      <button class="tab" data-tab="data">Dados</button>
-      <button class="tab" data-tab="rules">Regras</button>
-    </nav>
-
     <main>
-      <section id="tab-today" class="tab-panel active">
-        <div class="dashboard" id="dashboard"></div>
+      <section class="view active" id="inicio">
+        <div class="welcome"><div><p class="eyebrow">VISÃO GERAL</p><h1>Olá, vocês dois <span>♥</span></h1><p>Um retrato simples dos planos e da vida financeira de vocês.</p></div><div class="month-pill" id="monthLabel"></div></div>
 
-        <section class="card form-card">
-          <div class="section-title">
-            <div>
-              <h2>Registro do dia</h2>
-              <p class="meta">Use o básico em 1 minuto. Abra os detalhes só quando quiser registrar melhor.</p>
-            </div>
-            <span id="todayLabel" class="date-pill"></span>
-          </div>
+        <div class="hero-grid">
+          <article class="hero-card renovation-card">
+            <div class="card-icon coral">⌂</div><div class="hero-copy"><span>Estimativa da reforma</span><strong id="homeRenovation">R$ 0</strong><small id="homeItemCount">Nenhum item adicionado</small></div>
+            <div class="coverage"><div><span>Empréstimo previsto</span><b id="homeLoan">R$ 0</b></div><div class="progress"><i id="loanProgress"></i></div><small id="coverageLabel">0% da reforma coberta</small></div>
+            <button class="text-button" data-go="reforma">Ver detalhes <b>→</b></button>
+          </article>
+          <article class="hero-card balance-card">
+            <div class="card-icon green">↗</div><div class="hero-copy"><span>Sobra mensal do casal</span><strong id="homeBalance">R$ 0</strong><small>depois de todos os gastos</small></div>
+            <div class="split-summary"><div><span>Renda total</span><b id="homeIncome">R$ 0</b></div><div><span>Gastos totais</span><b id="homeExpenses">R$ 0</b></div></div>
+            <button class="text-button green-text" data-go="financas">Ver detalhes <b>→</b></button>
+          </article>
+        </div>
 
-          <form id="checkinForm">
-            <section class="quick-card">
-              <div class="two-cols">
-                <label>Participante
-                  <div class="row-input">
-                    <select id="participantSelect" required></select>
-                    <button type="button" id="addParticipantBtn" class="small">+</button>
-                  </div>
-                </label>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">O MÊS DE VOCÊS</p><h2>Para onde o dinheiro vai</h2></div></div><div class="money-grid">
+          <article class="money-card"><span class="mini-icon lavender">↗</span><div><small>Renda mensal</small><b id="metricIncome">R$ 0</b></div></article>
+          <article class="money-card"><span class="mini-icon sand">⌂</span><div><small>Gastos da casa</small><b id="metricHouse">R$ 0</b></div></article>
+          <article class="money-card"><span class="mini-icon pink">•••</span><div><small>Gastos pessoais</small><b id="metricPersonal">R$ 0</b></div></article>
+          <article class="money-card highlight"><span class="mini-icon mint">✓</span><div><small>Disponível no mês</small><b id="metricAvailable">R$ 0</b></div></article>
+        </div></section>
 
-                <label>Data
-                  <input type="date" id="dateInput" required />
-                </label>
-              </div>
-
-              <div class="mood-grid" aria-label="Resumo rápido do dia">
-                <button type="button" class="mood" data-preset="strong">Dia forte</button>
-                <button type="button" class="mood" data-preset="normal">Dia normal</button>
-                <button type="button" class="mood" data-preset="free">Dia livre</button>
-              </div>
-            </section>
-
-            <details class="accordion" open>
-              <summary>Hábitos principais</summary>
-              <div class="checks compact-checks">
-                <label><input type="checkbox" id="waterFull" /> Água meta</label>
-                <label><input type="checkbox" id="waterHalf" /> Água metade</label>
-                <label><input type="checkbox" id="noCommonSoda" checked /> Sem refri comum</label>
-                <label><input type="checkbox" id="noSugaryDrink" checked /> Sem suco/bebida açúcar</label>
-                <label><input type="checkbox" id="noSugarSweet" checked /> Sem doce açúcar</label>
-                <label><input type="checkbox" id="balancedMeals" /> 2 refeições boas</label>
-                <label><input type="checkbox" id="fruitVeg" /> Fruta/legumes</label>
-                <label><input type="checkbox" id="training" /> Treino</label>
-                <label><input type="checkbox" id="sleep" /> Sono bom</label>
-                <label><input type="checkbox" id="freeDay" /> Dia livre</label>
-              </div>
-            </details>
-
-            <details class="accordion">
-              <summary>Rotina e treino</summary>
-              <div class="two-cols">
-                <label>Acordei às
-                  <input type="time" id="wakeTime" />
-                </label>
-                <label>Dormi às
-                  <input type="time" id="sleepTime" />
-                </label>
-              </div>
-              <div class="two-cols">
-                <label>Treino feito
-                  <input id="trainingText" placeholder="Ex: caminhada 40 min" />
-                </label>
-                <label>Água aproximada
-                  <input id="waterAmount" placeholder="Ex: 2L, 1,5L" />
-                </label>
-              </div>
-            </details>
-
-            <details class="accordion">
-              <summary>Alimentação do dia</summary>
-              <div class="meal-grid clean-meal-grid">
-                <label>Café da manhã
-                  <input id="breakfast" placeholder="Ex: ovos + café sem açúcar" />
-                  <select id="breakfastQuality">
-                    <option value="">Classificar</option>
-                    <option value="boa">Boa</option>
-                    <option value="normal">Normal</option>
-                    <option value="fora">Fora da regra</option>
-                  </select>
-                </label>
-
-                <label>Almoço
-                  <input id="lunch" placeholder="Ex: arroz, feijão, frango e salada" />
-                  <select id="lunchQuality">
-                    <option value="">Classificar</option>
-                    <option value="boa">Boa</option>
-                    <option value="normal">Normal</option>
-                    <option value="fora">Fora da regra</option>
-                  </select>
-                </label>
-
-                <label>Jantar
-                  <input id="dinner" placeholder="Ex: omelete, carne, salada" />
-                  <select id="dinnerQuality">
-                    <option value="">Classificar</option>
-                    <option value="boa">Boa</option>
-                    <option value="normal">Normal</option>
-                    <option value="fora">Fora da regra</option>
-                  </select>
-                </label>
-
-                <label>Lanches / extras
-                  <input id="snacks" placeholder="Ex: fruta, whey, doce zero" />
-                  <select id="snacksQuality">
-                    <option value="">Classificar</option>
-                    <option value="boa">Boa</option>
-                    <option value="normal">Normal</option>
-                    <option value="fora">Fora da regra</option>
-                  </select>
-                </label>
-              </div>
-            </details>
-
-            <details class="accordion">
-              <summary>Evidência e observações</summary>
-              <label>Evidência do dia
-                <textarea id="evidenceText" placeholder="Ex: foto da marmita, print do treino, peso, observação importante..."></textarea>
-                <input type="file" id="evidenceFile" accept="image/*" />
-                <p class="hint">A imagem fica salva neste aparelho. Na versão com Firebase, ela irá para a nuvem.</p>
-                <div id="evidencePreview" class="evidence-preview"></div>
-              </label>
-
-              <label>Observações gerais
-                <textarea id="notes" placeholder="O que foi bom? O que atrapalhou? O que melhorar amanhã?"></textarea>
-              </label>
-            </details>
-
-            <div class="actions save-actions">
-              <button type="submit">Salvar diário</button>
-              <button type="button" id="quickBtn" class="ghost">Preencher bom</button>
-            </div>
-          </form>
-        </section>
+        <section class="plan-card"><div><p class="eyebrow">PLANO PARA A REFORMA</p><h2>Quanto vocês ainda precisam?</h2></div><div class="plan-values"><div><span>Custo estimado</span><b id="planCost">R$ 0</b></div><span class="minus">−</span><div><span>Empréstimo</span><b id="planLoan">R$ 0</b></div><span class="equals">=</span><div class="needed"><span>Dinheiro próprio</span><b id="planNeeded">R$ 0</b></div></div><div class="saving-row"><label>Quanto conseguem guardar por mês?<div class="currency-input"><span>R$</span><input id="monthlySaving" inputmode="decimal" placeholder="0,00"></div></label><div class="time-result"><span>Tempo estimado</span><b id="timeEstimate">—</b><small>para completar o valor necessário</small></div></div></section>
       </section>
 
-      <section id="tab-history" class="tab-panel">
-        <section class="card history-card">
-          <div class="section-title">
-            <div>
-              <h2>Histórico e diagnóstico</h2>
-              <p class="meta">Padrões, acertos, erros e evidências.</p>
-            </div>
-            <span id="totalCheckins"></span>
-          </div>
-          <div id="insights" class="insights"></div>
-          <div id="history" class="history"></div>
-        </section>
+      <section class="view" id="reforma">
+        <div class="page-title"><div><p class="eyebrow">REFORMA</p><h1>Quanto vai custar?</h1><p>Compare orçamentos. A mediana vira a estimativa mais equilibrada.</p></div><button class="primary" id="addRenovation">＋ Adicionar item</button></div>
+        <div class="summary-row"><article><small>Estimativa total</small><strong id="renovationTotal">R$ 0</strong></article><article><small>Itens adicionados</small><strong id="renovationCount">0</strong></article><article><small>Empréstimo previsto</small><strong id="loanDisplay">R$ 0</strong><button class="inline-edit" id="editLoan">Editar</button></article><article><small>Dinheiro próprio</small><strong id="ownMoney">R$ 0</strong></article></div>
+        <div class="list-card"><div class="list-header"><div><h2>Produtos e serviços</h2><p>As estimativas são calculadas automaticamente.</p></div></div><div id="renovationList" class="item-list"></div></div>
       </section>
 
-      <section id="tab-ranking" class="tab-panel">
-        <section class="card score-card">
-          <div class="section-title">
-            <div>
-              <h2>Ranking</h2>
-              <p class="meta">Competição saudável entre vocês.</p>
-            </div>
-            <button id="exportBtn" class="ghost small">CSV</button>
-          </div>
-          <div id="ranking" class="ranking"></div>
-        </section>
-      </section>
-
-      <section id="tab-data" class="tab-panel">
-        <section class="card data-card">
-          <div class="section-title">
-            <div>
-              <h2>Dados e backup</h2>
-              <p class="meta">Hoje o app salva localmente no aparelho. Use backup para não perder nada.</p>
-            </div>
-            <span class="badge warn">Local</span>
-          </div>
-          <div class="data-grid">
-            <article class="data-box">
-              <strong>Backup completo</strong>
-              <p class="meta">Exporta participantes, registros e referências de evidências.</p>
-              <button type="button" id="exportJsonBtn">Exportar backup</button>
-            </article>
-            <article class="data-box">
-              <strong>Importar backup</strong>
-              <p class="meta">Restaura registros de um arquivo exportado anteriormente.</p>
-              <input type="file" id="importJsonFile" accept="application/json" />
-            </article>
-            <article class="data-box danger-zone">
-              <strong>Zona de risco</strong>
-              <p class="meta">Apaga dados locais deste aparelho.</p>
-              <button type="button" id="resetBtn" class="ghost danger">Limpar dados</button>
-            </article>
-            <article class="data-box">
-              <strong>Próxima versão</strong>
-              <p class="meta">Firebase Auth + Firestore + Storage para vocês dois verem tudo sincronizado.</p>
-              <span class="badge">Preparado para nuvem</span>
-            </article>
-          </div>
-        </section>
-      </section>
-
-      <section id="tab-rules" class="tab-panel">
-        <section class="card rules-card">
-          <h2>Regras oficiais</h2>
-          <div class="rules-list">
-            <article><strong>Refrigerante</strong><p>Só é permitido refrigerante zero açúcar. Refrigerante comum gera penalidade fora do dia livre.</p></article>
-            <article><strong>Doces</strong><p>Permitido apenas proteína, fit, saudável, zero açúcar ou sem adição de açúcar. Não pode doce com açúcar.</p></article>
-            <article><strong>Sucos</strong><p>Não são permitidos como bebida livre, mesmo naturais, porque entram como bebida com açúcar.</p></article>
-            <article><strong>Comer bem</strong><p>Refeição boa tem proteína e comida de verdade. Normal é aceitável. Fora da regra é excesso, açúcar, fast food ou ultraprocessado.</p></article>
-            <article><strong>Dias livres</strong><p>Cada participante tem 2 dias livres no mês. Água e treino continuam valendo pontos.</p></article>
-            <article><strong>Treino</strong><p>Meta mínima de 2 treinos por semana. Caminhada, academia, treino em casa ou bike contam.</p></article>
-          </div>
-        </section>
+      <section class="view" id="financas">
+        <div class="page-title"><div><p class="eyebrow">FINANÇAS</p><h1>Quanto sobra no mês?</h1><p>Somente o que importa: renda, casa e gastos pessoais.</p></div><button class="primary" id="editIncome">Editar salários</button></div>
+        <div class="people-grid" id="peopleSummary"></div>
+        <div class="finance-columns">
+          <section class="list-card"><div class="list-header"><div><h2>Gastos da casa</h2><p>Divididos igualmente entre vocês.</p></div><button class="circle-add" data-add-expense="house">＋</button></div><div id="houseList" class="expense-list"></div><div class="total-line"><span>Total da casa</span><b id="houseTotal">R$ 0</b></div></section>
+          <section class="list-card"><div class="list-header"><div><h2>Outros gastos</h2><p>Gastos individuais de cada pessoa.</p></div><button class="circle-add" data-add-expense="personal">＋</button></div><div id="personalList" class="expense-list"></div><div class="total-line"><span>Total pessoal</span><b id="personalTotal">R$ 0</b></div></section>
+        </div>
       </section>
     </main>
   </div>
 
-  <dialog id="participantDialog">
-    <form method="dialog" id="participantForm">
-      <h3>Novo participante</h3>
-      <input id="participantName" placeholder="Nome" required />
-      <div class="actions">
-        <button value="cancel" class="ghost">Cancelar</button>
-        <button value="default">Adicionar</button>
-      </div>
-    </form>
-  </dialog>
-
+  <dialog id="renovationDialog"><form method="dialog" id="renovationForm"><header><div><p class="eyebrow">REFORMA</p><h2 id="renovationDialogTitle">Adicionar item</h2></div><button class="close" value="cancel" aria-label="Fechar">×</button></header><input type="hidden" id="renovationId"><label>Produto ou serviço<input id="renovationName" required placeholder="Ex.: Móveis planejados"></label><div class="budget-grid"><label>Orçamento 1 <div class="currency-input"><span>R$</span><input id="budget1" inputmode="decimal" required placeholder="0,00"></div></label><label>Orçamento 2 <small>opcional</small><div class="currency-input"><span>R$</span><input id="budget2" inputmode="decimal" placeholder="0,00"></div></label><label>Orçamento 3 <small>opcional</small><div class="currency-input"><span>R$</span><input id="budget3" inputmode="decimal" placeholder="0,00"></div></label></div><p class="dialog-hint">Usaremos a mediana dos valores como estimativa.</p><footer><button value="cancel" class="secondary">Cancelar</button><button type="submit" class="primary">Salvar item</button></footer></form></dialog>
+  <dialog id="simpleDialog"><form method="dialog" id="simpleForm"><header><div><p class="eyebrow" id="simpleEyebrow">FINANÇAS</p><h2 id="simpleTitle"></h2></div><button class="close" value="cancel" aria-label="Fechar">×</button></header><div id="simpleFields"></div><footer><button value="cancel" class="secondary">Cancelar</button><button type="submit" class="primary">Salvar</button></footer></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>

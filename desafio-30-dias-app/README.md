@@ -1,36 +1,23 @@
-# Desafio 30 Dias Sem Desculpa
+# Nosso Canto
 
-App web instalável no celular para controlar check-ins, pontuação, ranking, dias livres e regras do desafio.
+Aplicativo financeiro pessoal para planejar uma reforma e visualizar, sem complexidade, quanto sobra no mês para o casal.
 
-## O que tem
+## Recursos
 
-- Cadastro de participantes
-- Check-in diário
-- Pontuação automática
-- Ranking geral
-- Histórico com edição e exclusão
-- Controle de dia livre
-- Exportação CSV
-- PWA com manifesto e service worker
+- estimativa da reforma pela mediana de até três orçamentos por item;
+- comparação entre custo estimado, empréstimo e dinheiro próprio;
+- salários, gastos compartilhados e gastos individuais;
+- cálculo automático da sobra individual e do casal;
+- projeção do tempo necessário para guardar o valor restante;
+- dados persistidos localmente no navegador;
+- layout responsivo e instalável como PWA.
 
-## Regras principais
+## Como executar
 
-- Refrigerante comum não é permitido; refrigerante zero é permitido.
-- Doces com açúcar não são permitidos.
-- Itens proteicos, fit, saudáveis e zero açúcar são permitidos.
-- Sucos não são permitidos como bebida livre.
-- Cada participante tem 2 dias livres no mês.
-- Meta de treino: 2 vezes por semana.
-- Meta de água sugerida: 2 litros por dia.
+Sirva esta pasta com qualquer servidor estático. Por exemplo:
 
-## Como usar localmente
+```bash
+python3 -m http.server 4173
+```
 
-Abra o arquivo `index.html` no navegador.
-
-## Como instalar no celular
-
-Hospede a pasta em qualquer serviço estático com HTTPS, como GitHub Pages, Netlify, Vercel ou o próprio servidor do seu sistema. Depois abra o link no celular e escolha **Adicionar à tela inicial**.
-
-## Observação
-
-Os dados ficam salvos no navegador do aparelho usando `localStorage`. Para usar com várias pessoas em celulares diferentes com ranking sincronizado, será necessário conectar um banco de dados, como Firebase, Supabase ou Google Sheets.
+Depois, acesse `http://localhost:4173`.
